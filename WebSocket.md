@@ -8,6 +8,26 @@
 * green
 * purple
 
+## room に入る
+以下はwebのサンプル。アプリ用に治す必要あり。
+```
+socket.on('connect', () => {
+    console.log('connected!!!');
+    const data = {};
+    socket.emit('join_room', data);
+});
+```
+namespace を`join_room`にする。dataのJSONは
+```
+{
+    "user": {
+        "id": "thisisuniqueid",
+        "color": "red"
+    }
+}
+```
+で統一する。
+
 ## 音楽スタート
 ### Server から App
 ```
@@ -18,8 +38,8 @@
 }
 ```
 
-## socket.io通信データの形式 [http://133.130.124.246:2017/]
 
+## socket.io通信データの形式
 ### App から Server
 ```
 {
