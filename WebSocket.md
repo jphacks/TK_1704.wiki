@@ -22,7 +22,8 @@ namespace を`join_room`にする。dataのJSONは
 {
     "user": {
         "id": "thisisuniqueid",
-        "color": "red"
+        "color": "red",
+        "name": "beach3"
     }
 }
 ```
