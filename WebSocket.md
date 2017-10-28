@@ -1,5 +1,13 @@
 # websocket
 
+## room
+5種類のルーム。
+* red
+* yellow
+* pink
+* green
+* purple
+
 ## 音楽スタート
 ### Server から App
 ```
@@ -11,7 +19,6 @@
 ```
 
 ## socket.io通信データの形式 [http://133.130.124.246:2017/]
-
 
 ### App から Server
 ```
@@ -42,7 +49,7 @@
     "action": {
         "type": "order",
         "data": [
-            "blue",
+            "pink",
             "yellow",
             "red",
             "purple",
