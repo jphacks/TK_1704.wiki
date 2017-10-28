@@ -41,6 +41,26 @@ namespace を`join_room`にする。dataのJSONは
 
 ## 音楽再生中の通信データ
 ### App から Server
+`server_from_app` でアプリからサーバーへ加速度のデータを送信する。
+```
+// ブラウザでのコード。アプリ用にする必要あり。
+socket.emit('server_from_app', {
+    user: {
+        id: userId,
+        name: userName,
+        color: color,
+    },
+    score: {
+        all: 1345,
+        duration: 13
+    },
+    action: {
+        type: 'vertical',
+        strength: 3
+    }
+});
+```
+送信するJSONの形式は以下に統一。
 ```
 {
     "user": {
@@ -59,7 +79,15 @@ namespace を`join_room`にする。dataのJSONは
 }
 ```
 
-### Server から App
+### Server から
+`app_to_server`で。サーバーから所属しているチームのデータが送られてくる。
+```
+// ブラウザのコード...。
+socket.on('app_to_server', (data) => {
+    const res = JSON.stringify(data);
+});
+```
+取得できるJSONは以下の通り。
 ```
 {
     "user": {
