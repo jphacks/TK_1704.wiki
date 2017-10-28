@@ -1,14 +1,14 @@
 # websocket
 
 ## room
-5種類のルーム。
+5種類のcolor。
 * red
 * yellow
 * pink
 * green
 * purple
 
-## room に入る
+## 各色の room に入る
 以下はwebのサンプル。アプリ用に治す必要あり。
 ```
 socket.on('connect', () => {
@@ -37,9 +37,9 @@ namespace を`join_room`にする。dataのJSONは
     }
 }
 ```
+後はスマホ側で加速度センサーでデータを取得する。
 
-
-## socket.io通信データの形式
+## 音楽再生中の通信データ
 ### App から Server
 ```
 {
@@ -78,3 +78,6 @@ namespace を`join_room`にする。dataのJSONは
     }
 }
 ```
+
+App から Server への送信タイミングはアプリ側で決める。
+ユーザーがデータを更新したら、同じルームのユーザー全員は Server から データが送られる。
