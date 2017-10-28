@@ -17,17 +17,26 @@ socket.on('connect', () => {
     socket.emit('join_room', data);
 });
 ```
-namespace を`join_room`にする。dataのJSONは
+room名は`join_room`にする。dataのJSONは
 ```
 {
     "user": {
-        "id": "thisisuniqueid",
-        "color": "red",
-        "name": "beach3"
+        "name": "beach3",
+        "color": "red"
     }
 }
 ```
-で統一する。
+で統一する。その後、以下のようにサーバーからトークンが送られる。以後の通信にはこのトークンを用いてユーザーの識別を行う。
+
+```
+{
+    "user": {
+        "name": "beach3",
+        "color": "red",
+        "id": "this_is_user_id"
+    }
+}
+```
 
 ## 音楽スタート
 ### Server から App
@@ -65,7 +74,7 @@ socket.emit('server_from_app', {
 ```
 {
     "user": {
-        "id": "thisisuniqueid",
+        "id": "this_id_user_id",
         "name": "mugicha",
         "color": "red"
     },
