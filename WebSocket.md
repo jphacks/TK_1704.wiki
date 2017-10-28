@@ -70,7 +70,7 @@ socket.emit('server_from_app', {
         color: color,
     },
     score: {
-        all: 1345,
+        all: 1345, // なくてもいい
         duration: 13
     },
     action: { // actionは未実装。無くても可。
@@ -88,10 +88,10 @@ socket.emit('server_from_app', {
         "color": "red"
     },
     "score": {
-        "all": 1345,
+        "all": 1345, // なくてもいい
         "duration": 13
     },
-    "action": {
+    "action": { // 未実装
         "type": "vertical",
         "strength": 3
     }
